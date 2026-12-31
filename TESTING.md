@@ -1,10 +1,10 @@
 # Hackmera 0.2.7 test checklist
 
-Start with the gallery. You can finish sections 1 and 2 in desktop Chrome or Chromium without changing your camera. For a camera already running Hackmera, go straight to section 3 to test linking, media backups and user-initiated updates.
+Run `npm run dev` for the local browser tools. Start with the gallery. You can finish sections 1 and 2 in desktop Chrome or Chromium without changing your camera. For a camera already running Hackmera, go straight to section 3 to test linking, media backups and user-initiated updates.
 
 ## 1. Gallery and timeline
 
-- [ ] Open [Gallery](https://charmera.jakub.computer/#gallery). Choose **Connect camera** and select a backup folder that contains `DCIM` and preferably `RAW`. Chrome may call this “Upload”. The app reads the files locally. Keep backups separate from the card you use for installation.
+- [ ] Open [Gallery](http://127.0.0.1:5173/#gallery). Choose **Connect camera** and select a backup folder that contains `DCIM` and preferably `RAW`. Chrome may call this “Upload”. The app reads the files locally. Keep backups separate from the card you use for installation.
 - [ ] **Grid** should show the usual filename order. Choose **Timeline**. Compare the day headings and times beside the filenames with the camera clock shown when you open a photo. Times should stay the same even on a computer in a different time zone.
 - [ ] Switch **Newest first** to **Oldest first**. Both the order of the days and the order within each day should reverse. Files without a usable date should remain together at the end under **Date unknown**.
 - [ ] Select one date, type part of a filename or photo number and clear the search. Check that the selected day stays active. Return to **All dates**.
@@ -21,7 +21,7 @@ The photo timeline uses the clock recorded at capture. An incorrect clock can pu
 
 ## 2. Film simulation editor
 
-- [ ] Open [Film simulations](https://charmera.jakub.computer/#films) with the camera disconnected. You should be able to edit locally. Original filters should be hidden in both Film simulations and Settings.
+- [ ] Open [Film simulations](http://127.0.0.1:5173/#films) with the camera disconnected. You should be able to edit locally. Original filters should be hidden in both Film simulations and Settings.
 - [ ] **Preview source** should appear in the photo area, with no popup or automatic sample. Check the instructions for **Date & Time → Photo Format → RAW + JPG**. Choose a Charmera DNG or drop one on the canvas. Dropping a JPEG should leave the RAW preview unchanged and explain which file to use.
 - [ ] Click **Preview source** above the image. Cancel the popup and check that the photo stays open. Reopen it and try **Latest RAW from card** or **Try sample JPEG**. The sample should be clearly labeled. No USB shooting instructions, webcam option or camera permission prompt should appear.
 - [ ] Adjust two sliders. Reset one with its curved arrow. Only that value should change. Use Undo and Redo. Repeat on an Advanced colour channel. Resetting grain size should select Fine.
@@ -53,7 +53,7 @@ For the next planned installation or update, note the date and time on the camer
 
 **If the camera runs Kodak software**, the following installation is optional. It replaces camera software and can reset settings. Only proceed on a fully charged camera with a media backup and a confirmed sensor. You can download the public Kodak software separately in Restore. Opening the gallery or backing up photos leaves the camera unchanged.
 
-- [ ] Open [Install](https://charmera.jakub.computer/#install) and choose the camera drive containing `DCIM`. Check the photo and sensor identification. With a matching JPEG, expect an unchecked box with a red frame and a disabled download in step 3. Use the reminder in step 3 to focus the checkbox. Confirm only a photo you know came from this camera with Kodak software. If the result is uncertain, stop before choosing a build.
+- [ ] Open [Install](http://127.0.0.1:5173/#install) and choose the camera drive containing `DCIM`. Check the photo and sensor identification. With a matching JPEG, expect an unchecked box with a red frame and a disabled download in step 3. Use the reminder in step 3 to focus the checkbox. Confirm only a photo you know came from this camera with Kodak software. If the result is uncertain, stop before choosing a build.
 - [ ] Check that all six steps appear in one vertical timeline on wide and narrow screens. Reading ahead should leave your progress unchanged. Visit Film simulations and click the Hackmera logo. Expect the home address with your install progress preserved. Get the Kodak firmware and check that the correct sensor and version appear. No restore download is required.
 - [ ] Choose **Back up photos and videos**. With the card connected you should only need one click for a small backup. For a large one, Chrome may ask where to save the ZIP. Choose your computer. Open the photo ZIP, check JPEG, RAW and video counts and try opening a few photos. Keep any photos stored inside the camera separately. Only photos and videos should be in the ZIP. Check that it excludes separate filter records, settings and software files.
 - [ ] With the drive open, check that **Direct transfer** is selected in step 5. **Copy Hackmera to camera** should remain disabled until you confirm the backup, battery and sensor. Switch to **Manual ZIP** and back. The previous steps should stay complete and Chrome should not ask for write access yet.
@@ -102,7 +102,7 @@ For the next planned installation or update, note the date and time on the camer
 
 ## 6. Restore tab without changing your camera
 
-- [ ] Open [Restore](https://charmera.jakub.computer/#restore) with a linked camera. Check the detected version and confirm the card came from the camera you want to restore. All six steps should be visible. Check that step 3 shows **Direct transfer** and the matching GitHub version without asking you to select a backup folder or software file. **Stop before choosing Copy Kodak software to camera.** This button puts a live restore on the card.
+- [ ] Open [Restore](http://127.0.0.1:5173/#restore) with a linked camera. Check the detected version and confirm the card came from the camera you want to restore. All six steps should be visible. Check that step 3 shows **Direct transfer** and the matching GitHub version without asking you to select a backup folder or software file. **Stop before choosing Copy Kodak software to camera.** This button puts a live restore on the card.
 - [ ] Switch to **Manual ZIP**. Confirm that the charge confirmation stays the same and the ZIP download button replaces the direct copy button. Both routes should show the same illustrations for 70% and 100%.
 - [ ] With read-only access, try an original Kodak JPEG from before installation and then an unrelated image. An inconclusive result should clear the old choice and disable the download.
 - [ ] If the camera is fully charged, choose **Download Kodak restore ZIP**. Extract it on your computer. It should contain exactly `HACK.BIN` and one `JH_…bin` file. Leave both on your computer. The separate original .bin is for archiving only.

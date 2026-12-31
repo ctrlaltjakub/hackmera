@@ -1,0 +1,184 @@
+@font-face {
+  font-family: Inter;
+  src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url("../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --ink: #432547;
+  --text: #5b4758;
+  --paper: #fff9eb;
+  --line: #ded0bc;
+  background: var(--paper);
+  color: var(--ink);
+  font: 100%/1.5 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body,h1,h2,p { margin: 0 }
+.page { overflow: hidden }
+main { width: min(1056px, 88%); margin-inline: auto }
+header {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 5%;
+  padding: clamp(44px, 6.6vh, 100px) 0 clamp(44px, 5.5vh, 85px);
+}
+.platform,.version { font: 500 .875rem/1.5 Plex, monospace }
+.platform {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+h1 {
+  font-weight: 815;
+  font-size: clamp(3.75rem, 7.5vw, 5.75rem);
+  line-height: 1.06;
+  letter-spacing: -.049em;
+  margin: .09em 0 .19em -.052em;
+}
+.intro {
+  line-height: 1.55;
+  font-size: clamp(1.05rem,1.48vw,1.23rem);
+  color: var(--text);
+  letter-spacing: -.022em;
+  max-width: 42ch;
+  text-wrap: pretty;
+}
+.cable { white-space: nowrap }
+.action { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.85rem }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { color: #a90954 }
+a:focus-visible { outline: 3px solid #2360c7; outline-offset: 5px }
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 3.75rem;
+  font-size: 1.125rem;
+  font-weight: 680;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+  padding: .95rem 1.65rem;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background .16s ease;
+}
+.download svg { color: #f7c233; flex-shrink: 0 }
+.download:hover { background: #66316a; color: white }
+.download:active { background: #29172b }
+.version { display: grid; color: var(--text); font-size: .8125rem; gap: 1px }
+.camera { position: relative; margin-left: auto; width: min(100%,462px); isolation: isolate }
+.camera img { width: 100%; height: auto; display: block; image-rendering: pixelated }
+.camera::after {
+  content: "";
+  position: absolute;
+  inset: 64.2857% auto auto 95%;
+  width: 50vw;
+  height: 28.5714%;
+  z-index: -1;
+  background: linear-gradient(#4c89ee 25%, #691d8c 25% 50%, #bd0463 50% 75%, #e66d19 75%);
+}
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 5%;
+  border-top: 1px solid var(--line);
+  padding-block: 2.45rem;
+}
+article,aside {
+  display: grid;
+  align-items: start;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+}
+article svg { width: 42px; height: auto; shape-rendering: crispEdges }
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 725;
+  letter-spacing: -.037em;
+}
+article p,aside p {
+  margin-top: .33rem;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -.013em;
+  text-wrap: pretty;
+}
+aside {
+  background: #ffecd7;
+  border-radius: 12px;
+  padding: 1.45rem 1.7rem 1.5rem;
+  color: #802c22;
+  gap: 1rem;
+}
+aside svg { margin-top: -.12rem; shape-rendering: crispEdges }
+aside h2 { font-size: 1.14rem; letter-spacing: -.026em }
+aside p { font-size: .95rem; color: #684035 }
+aside a { font-weight: 650; white-space: nowrap }
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .84rem;
+  color: #715c6d;
+  gap: .75rem 2rem;
+  padding: 1.65rem 0 2.05rem;
+}
+footer a { color: var(--ink); font-weight: 600; text-decoration: none }
+footer a:hover { text-decoration: underline }
+@media (min-width: 801px) and (max-height: 850px) {
+  header { padding-block: 2.65rem }
+  .features { padding-block: 2rem; row-gap: 1.55rem }
+  footer { padding-block: 1.1rem }
+}
+@media (max-width: 980px) {
+  main { width: 90% }
+  header { gap: 4% }
+  article { gap: .9rem }
+  .features { column-gap: 4% }
+  .download { padding-inline: 1.25rem }
+}
+@media (max-width: 800px) {
+  main { max-width: 540px; width: 88% }
+  header { display: flex; flex-direction: column-reverse; gap: 1.95rem; padding: 2.4rem 0 2.1rem }
+  .camera { width: min(70%,330px); margin: 0 auto }
+  .camera::after { width: 65vw }
+  .brand { width: 100% }
+  .platform { font-size: .78rem }
+  .platform svg { width: 21px }
+  h1 { font-size: clamp(2.65rem,15.1vw,4.6rem) }
+  .intro { font-size: 1.05rem; max-width: none }
+  .action { margin-top: 1.35rem; gap: 1rem; flex-wrap: wrap }
+  .download { min-height: 3.4rem; font-size: 1.05rem }
+  .features { grid-template-columns: 100%; gap: 1.55rem; padding-block: 2rem }
+  article svg { width: 36px }
+  h2 { font-size: 1.125rem }
+  article p { font-size: .975rem; margin-top: .22rem }
+  aside { display: block; padding: 1.2rem }
+  aside svg { margin-bottom: .45rem }
+  aside h2 { font-size: 1.075rem }
+  aside p { margin-top: .65rem }
+  footer { font-size: .8rem; padding-block: 1.4rem }
+}
+@media (max-width: 355px) {
+  .action { gap: .7rem }
+  .download { width: 100% }
+  .version { display: flex; justify-content: space-between; width: 100% }
+  .version span { padding-inline: .2rem }
+}

@@ -17,7 +17,10 @@
     "build:repair": "vite build repair",
     "test:repair": "node --test tests/repair.test.mjs",
     "dev:repair": "vite repair --host 127.0.0.1",
-    "test:repair-browser": "node tests/repair-browser.mjs"
+    "test:repair-browser": "node tests/repair-browser.mjs",
+    "dev:site": "vite landing --host 127.0.0.1",
+    "build:site": "vite build landing --outDir ../dist --emptyOutDir",
+    "test:site": "node tests/landing-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "6.0.0",
