@@ -9,7 +9,10 @@ const server = live ? null : await preview({preview: {host: '127.0.0.1'}})
 const urls = live ? ['https://charmera.jakub.computer/', 'https://hackmera.jakub.computer/'] : [server.resolvedUrls.local[0]]
 const browser = await chromium.launch()
 const readme = await readFile('README.md', 'utf8')
+const intro = readme.split('\n## ')[0]
 try {
+  assert.match(intro, /^<img src="landing\/public\/hackmera\.svg"[^>]+>\s+# Hackmera for Android/)
+  assert.match(intro, /Android app for the Kodak Charmera/)
   for (const base of urls) {
     const page = await browser.newPage({acceptDownloads: true})
     const errors = []
@@ -24,10 +27,13 @@ try {
     const version = await page.locator('.version span').first().textContent()
     assert.match(version,/^\d+\.\d+\.\d+(?:-[a-z]+\d+)?$/)
     assert.equal(apk, `https://github.com/ctrlaltjakub/hackmera-android/releases/download/${version}/Hackmera-${version}.apk`)
-    assert.ok(readme.split('\n').slice(0,4).join('\n').includes(apk))
+    assert.ok(intro.includes(`[Download Android APK](${apk})`))
     assert.equal(await page.locator('script,form,video,input,iframe').count(),0)
-    assert.ok(await page.locator('.camera img').evaluate(img=>img.complete && img.naturalWidth>0))
+    assert.ok(await page.locator('.camera img[src="/hackmera.svg"]').evaluate(img=>img.complete && img.naturalWidth>0))
     assert.match(await page.locator('aside').innerText(),/permanently disable/i)
+    const features=await page.locator('.features').innerText()
+    assert.match(features,/More natural JPEGs[\s\S]*960 × 720[\s\S]*800 × 600/)
+    assert.match(features,/Full-sensor RAW[\s\S]*1280 × 720[\s\S]*4:3 JPEG/)
     assert.ok(resources.every(url => url.startsWith(base) && !url.includes('/kit/')))
     for (const [width, height] of [[320,568],[360,720],[393,851],[768,1024],[844,390],[1024,768],[1440,900]]) {
       await page.setViewportSize({width,height})

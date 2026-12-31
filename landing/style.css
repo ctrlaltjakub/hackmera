@@ -54,7 +54,7 @@ h1 {
   max-width: 42ch;
   text-wrap: pretty;
 }
-.cable { white-space: nowrap }
+.cable,.pixels { white-space: nowrap }
 .action { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.85rem }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
 a:hover { color: #a90954 }
@@ -98,6 +98,22 @@ a:focus-visible { outline: 3px solid #2360c7; outline-offset: 5px }
   border-top: 1px solid var(--line);
   padding-block: 2.45rem;
 }
+.extension {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  row-gap: .4rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.6rem;
+}
+.extension span {
+  font: 500 .81rem/1.45 Plex, monospace;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.extension a { font-size: .9rem; font-weight: 580; color: #802c22 }
 article,aside {
   display: grid;
   align-items: start;
