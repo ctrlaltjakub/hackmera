@@ -2,9 +2,11 @@
 
 # Hackmera for Android
 
-**[Download Android APK](https://github.com/ctrlaltjakub/hackmera-android/releases/download/0.1.0-alpha13/Hackmera-0.1.0-alpha13.apk)** · [Android app and user guide](https://github.com/ctrlaltjakub/hackmera-android) · [Verify the download](https://github.com/ctrlaltjakub/hackmera-android/blob/main/docs/RELEASE.md#verify-the-apk)
+**[Download Android APK](https://hackmera.jakub.computer/download)** · [Android app and user guide](https://github.com/ctrlaltjakub/hackmera-android) · [Verify the download](https://github.com/ctrlaltjakub/hackmera-android/blob/main/docs/RELEASE.md#verify-the-apk)
 
 Hackmera is an Android app for the Kodak Charmera. Install the APK on a phone running Android 8 or later. To connect the camera, leave the microSD card inside, use a USB data cable and choose the camera drive when Android asks. The phone must support USB host mode.
+
+The download includes preview releases. Hackmera checks for new app versions once a day when you open it. Tap **Update Hackmera** in **Settings** to install an available update. Updating the Android app leaves the camera software unchanged.
 
 ## What you can do
 

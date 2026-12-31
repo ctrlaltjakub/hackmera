@@ -1,18 +1,33 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
+import {mock} from 'node:test'
 import {chromium} from 'playwright'
 import {preview} from 'vite'
 
 const live = process.argv.includes('--live')
-const server = live ? null : await preview({preview: {host: '127.0.0.1'}})
+const server = live ? null : await preview({root:'landing',build:{outDir:'../dist'},preview:{host:'127.0.0.1'}})
 const urls = live ? ['https://charmera.jakub.computer/', 'https://hackmera.jakub.computer/'] : [server.resolvedUrls.local[0]]
 const browser = await chromium.launch()
 const readme = await readFile('README.md', 'utf8')
 const intro = readme.split('\n## ')[0]
+const apkRoot = 'https://github.com/ctrlaltjakub/hackmera-android/releases/download'
+const testVersion = '7.8.9-alpha37'
+const testName = `Hackmera-${testVersion}.apk`
+const testURL = `${apkRoot}/${testVersion}/${testName}`
+if (!live) {
+  // Exercise the real /download handler without an external connection.
+  mock.method(globalThis,'fetch',async url=>{
+    assert.equal(url, 'https://api.github.com/repos/ctrlaltjakub/hackmera-android/releases?per_page=20')
+    return Response.json([{tag_name:testVersion,draft:false,published_at:'2026-01-01T00:00:00Z',assets:[{
+      name:testName,browser_download_url:testURL,size:10,state:'uploaded',digest:'sha256:'+'1'.repeat(64)
+    }]}])
+  })
+}
 try {
   assert.match(intro, /^<img src="landing\/public\/hackmera\.svg"[^>]+>\s+# Hackmera for Android/)
   assert.match(intro, /Android app for the Kodak Charmera/)
+  assert.ok(intro.includes('[Download Android APK](https://hackmera.jakub.computer/download)'))
   for (const base of urls) {
     const page = await browser.newPage({acceptDownloads: true})
     const errors = []
@@ -23,11 +38,8 @@ try {
     const response = await page.goto(base, {waitUntil:'networkidle'})
     assert.equal(response.status(), 200)
     const link = page.getByRole('link',{name:'Download APK'})
-    const apk = await link.getAttribute('href')
-    const version = await page.locator('.version span').first().textContent()
-    assert.match(version,/^\d+\.\d+\.\d+(?:-[a-z]+\d+)?$/)
-    assert.equal(apk, `https://github.com/ctrlaltjakub/hackmera-android/releases/download/${version}/Hackmera-${version}.apk`)
-    assert.ok(intro.includes(`[Download Android APK](${apk})`))
+    assert.equal(await link.getAttribute('href'), '/download')
+    assert.equal(await page.locator('.version span').first().textContent(),'Latest preview')
     assert.equal(await page.locator('script,form,video,input,iframe').count(),0)
     assert.ok(await page.locator('.camera img[src="/hackmera.svg"]').evaluate(img=>img.complete && img.naturalWidth>0))
     assert.match(await page.locator('aside').innerText(),/permanently disable/i)
@@ -48,21 +60,30 @@ try {
     await page.goto(base+'#install')
     assert.ok(await link.isVisible())
     assert.deepEqual(errors,[])
-    if(live) {
+    const redirect = await page.request.get(base+'download',{maxRedirects:0})
+    assert.equal(redirect.status(),307)
+    const apk = redirect.headers().location
+    if (!live) {
+      assert.equal(apk,testURL)
+    } else {
       const [download] = await Promise.all([page.waitForEvent('download',{timeout:45000}),link.click()])
-      assert.equal(download.suggestedFilename(), `Hackmera-${version}.apk`)
+      const version = download.suggestedFilename().match(/^Hackmera-(\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\d+)?)\.apk$/)?.[1]
+      assert.ok(version)
+      if (process.env.EXPECT_APK_VERSION) assert.equal(version,process.env.EXPECT_APK_VERSION)
+      assert.equal(apk,`${apkRoot}/${version}/Hackmera-${version}.apk`)
       const hash=createHash('sha256')
       for await (const chunk of await download.createReadStream()) hash.update(chunk)
       const sha=hash.digest('hex')
       const sums=await page.request.get(new URL('SHA256SUMS',apk).href)
       assert.ok(sums.ok() && (await sums.text()).includes(sha+'  '+download.suggestedFilename()))
       await download.delete()
-      console.log('Verified download', sha)
+      console.log('Verified download', version, sha)
     }
-    console.log('PASS',base,version,'7 viewports and #install bookmark')
+    console.log('PASS',base,'APK redirect, 7 viewports and #install bookmark')
     await page.close()
   }
 } finally {
+  mock.restoreAll()
   await browser.close()
   await server?.close()
 }

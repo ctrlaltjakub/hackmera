@@ -2,6 +2,9 @@
   "framework": "vite",
   "buildCommand": "npm test && npm run build:site",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/download", "destination": "/api/download" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
