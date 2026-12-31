@@ -7,7 +7,8 @@ import {preview} from 'vite'
 
 const live = process.argv.includes('--live')
 const server = live ? null : await preview({root:'landing',build:{outDir:'../dist'},preview:{host:'127.0.0.1'}})
-const urls = live ? ['https://charmera.jakub.computer/', 'https://hackmera.jakub.computer/'] : [server.resolvedUrls.local[0]]
+const primary = 'https://hackmera.jakub.computer/'
+const urls = live ? [primary, 'https://charmera.jakub.computer/'] : [server.resolvedUrls.local[0]]
 const browser = await chromium.launch()
 const readme = await readFile('README.md', 'utf8')
 const intro = readme.split('\n## ')[0]
@@ -28,6 +29,7 @@ try {
   assert.match(intro, /^<img src="landing\/public\/hackmera\.svg"[^>]+>\s+# Hackmera for Android/)
   assert.match(intro, /Android app for the Kodak Charmera/)
   assert.ok(intro.includes('[Download Android APK](https://hackmera.jakub.computer/download)'))
+  assert.ok(intro.includes('('+primary+')'))
   for (const base of urls) {
     const page = await browser.newPage({acceptDownloads: true})
     const errors = []
@@ -37,6 +39,13 @@ try {
     page.on('request', request => resources.push(request.url()))
     const response = await page.goto(base, {waitUntil:'networkidle'})
     assert.equal(response.status(), 200)
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), primary)
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), primary)
+    if (live) {
+      const guide = await page.request.get(base+'browser',{maxRedirects:0})
+      assert.equal(guide.status(),307)
+      assert.equal(guide.headers().location,'https://github.com/ctrlaltjakub/hackmera/blob/main/BROWSER.md')
+    }
     const link = page.getByRole('link',{name:'Download APK'})
     assert.equal(await link.getAttribute('href'), '/download')
     assert.equal(await page.locator('.version span').first().textContent(),'Latest preview')

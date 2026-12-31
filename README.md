@@ -2,7 +2,7 @@
 
 # Hackmera for Android
 
-**[Download Android APK](https://hackmera.jakub.computer/download)** · [Android app and user guide](https://github.com/ctrlaltjakub/hackmera-android) · [Verify the download](https://github.com/ctrlaltjakub/hackmera-android/blob/main/docs/RELEASE.md#verify-the-apk)
+**[Download Android APK](https://hackmera.jakub.computer/download)** · [hackmera.jakub.computer](https://hackmera.jakub.computer/) · [Android app and user guide](https://github.com/ctrlaltjakub/hackmera-android) · [Verify the download](https://github.com/ctrlaltjakub/hackmera-android/blob/main/docs/RELEASE.md#verify-the-apk)
 
 Hackmera is an Android app for the Kodak Charmera. Install the APK on a phone running Android 8 or later. To connect the camera, leave the microSD card inside, use a USB data cable and choose the camera drive when Android asks. The phone must support USB host mode.
 
@@ -27,7 +27,7 @@ The download includes preview releases. Hackmera checks for new app versions onc
 
 ## About this repository
 
-This repository hosts the download page for [hackmera.jakub.computer](https://hackmera.jakub.computer/) and [charmera.jakub.computer](https://charmera.jakub.computer/). The [Android app](https://github.com/ctrlaltjakub/hackmera-android) and [camera extension](https://github.com/ctrlaltjakub/hackmera-firmware) have their own source repositories.
+This repository hosts the Hackmera download page. The [Android app](https://github.com/ctrlaltjakub/hackmera-android) and [camera extension](https://github.com/ctrlaltjakub/hackmera-firmware) have their own source repositories.
 
 To preview the download page locally, use Node.js 22.12 or newer and run `npm ci`, then `npm run dev:site`. Run `npm run build:site` for the production page and `npm run test:site` to check the layout and links. After publishing, `npm run test:site -- --live` downloads the APK from both domains and checks it against the release checksum.
 
